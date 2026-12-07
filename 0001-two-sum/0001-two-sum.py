@@ -1,11 +1,11 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        seen = {}
-        for i in range(len(nums)):
-            num = nums[i]
-            remaining = target-num
-            if remaining in seen:
-                return seen[remaining],i
-            else:
-                seen[nums[i]] = i 
+        ans = []
+        map = {}
+        n = len(nums)
+        for i in range(n):
+            required = target - nums[i]
+            if required in map:
+                return [i,map[required]]
+            map[nums[i]]=i
         
